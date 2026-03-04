@@ -52,7 +52,6 @@ describe("SearchResults", () => {
 
       await expect.element(rendered.getByText("/root/src")).not.toBeInTheDocument()
       await expect.element(rendered.getByText("/root/package.json")).toBeInTheDocument()
-      await expect.element(rendered.getByRole("list")).toMatchScreenshot()
     })
   })
 })

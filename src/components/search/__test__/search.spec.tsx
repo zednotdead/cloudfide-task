@@ -13,14 +13,19 @@ describe("Search", () => {
   let store: Store
 
   const wrapper: FC<PropsWithChildren> = ({ children }) => (
-    <Provider store={store}>{children}</Provider>
+    <MemoryRouter
+      future={{ v7_relativeSplatPath: true, v7_startTransition: false }}
+    >
+      <Provider store={store}>{children}</Provider>
+    </MemoryRouter>
   )
 
   const renderComponent = () =>
     render(
-      <MemoryRouter>
-        <SearchInput /> <SearchResults />
-      </MemoryRouter>,
+      <div className="w-full flex flex-col">
+        <SearchInput />
+        <SearchResults />
+      </div>,
       { wrapper }
     )
 
@@ -34,6 +39,34 @@ describe("Search", () => {
     const rendered = await renderComponent()
 
     const searchbar = rendered.getByRole("search")
-    await searchbar.fill("root")
+    const searchresults = rendered.getByRole("list")
+    await searchbar.fill("root/package")
+
+    await expect
+      .element(searchresults.getByText("/root/package.json"))
+      .toBeInTheDocument()
+  })
+
+  it("reacts to input in ", async () => {
+    const rendered = await renderComponent()
+
+    const searchbar = rendered.getByRole("search")
+    const searchresults = rendered.getByRole("list")
+    await searchbar.fill("root/package")
+
+    await expect
+      .element(searchresults.getByText("/root/package.json"))
+      .toBeInTheDocument()
+
+    await searchbar.clear()
+    await searchbar.fill("root/src/comp")
+
+    await expect
+      .element(searchresults.getByText("/root/package.json"))
+      .not.toBeInTheDocument()
+
+    await expect
+      .element(searchresults.getByText("/root/src/components/Button.tsx"))
+      .toBeInTheDocument()
   })
 })

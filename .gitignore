@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .direnv
+
+# Vitest
+.vitest-attachments
+.vitest-dump
+coverage
