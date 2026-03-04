@@ -3,12 +3,13 @@ import { createRoot } from "react-dom/client"
 import "./index.css"
 import { RouterProvider } from "react-router-dom"
 import router from "./router"
-import { FileTreeContextProvider } from "./context/FileTreeContext/provider"
+import { Providers } from "./components/providers"
+import { store } from "./stores"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <FileTreeContextProvider>
+    <Providers store={store}>
       <RouterProvider router={router} />
-    </FileTreeContextProvider>
+    </Providers>
   </StrictMode>
 )

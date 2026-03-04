@@ -1,7 +1,7 @@
 import z from "zod"
 
 const BaseNodeSchema = z.object({
-  name: z.string(),
+  name: z.string().nonempty(),
 })
 
 export const DirectoryNodeSchema = BaseNodeSchema.extend({

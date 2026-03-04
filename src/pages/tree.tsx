@@ -3,16 +3,9 @@ import { FileTreeLeaf } from "../components/tree/leaf"
 import { FileTreeContext } from "../context/FileTreeContext"
 
 const FileTreeJsonPage: FC = () => {
-  const { root, search } = useContext(FileTreeContext)
+  const { root } = useContext(FileTreeContext)
 
-  return (
-    root && (
-      <>
-	<pre>{JSON.stringify(search("src"), null, 2)}</pre>
-	<FileTreeLeaf node={root} />
-      </>
-    )
-  )
+  return root && <FileTreeLeaf node={root} />
 }
 
 export default FileTreeJsonPage

@@ -1,8 +1,7 @@
 import { redirect, type ActionFunction } from "react-router-dom"
 import z from "zod"
-import { $filetree } from "../stores/filetree"
-import { store } from "../stores"
-import { NodeSchema } from "../domain/schema"
+import { $filetree, store } from "../../stores"
+import { NodeSchema } from "../../domain/schema"
 
 export const action: ActionFunction = async ({ request }) => {
   const fd = await request.formData()

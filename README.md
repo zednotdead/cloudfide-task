@@ -1,8 +1,10 @@
 # Cloudfide task
 
-## TODO
+## Instalacja
 
-- [ ] Throw out Jotai, use a normal context
+```bash
+npm install && npm run dev
+```
 
 ## Opis podjętych decyzji architektonicznych
 
@@ -26,14 +28,29 @@ Tailwind
 
 ### React Router
 
-picked createBrowserRouter because loaders, actions and fetchers, didn't end up using them, 
+picked createBrowserRouter because loaders, actions and fetchers, didn't end up using them for reasons described [later](#state-management)
 
-### Validation
+### Walidacja
 
 validation important, used zod because industry standard and easy to use, simple parsing
+
+### Zarządzanie stanem
+
+the tree is stored in a `localStorage`-backed Jotai atom, then in a context, we parse it, generate a Map of every inode with its full path and store it in a memo, as well as the root inode for tree rendering
 
 ## Znane ograniczenia
 
 - Obecna architektura nie zezwala na edycję danych bez uprzedniego wyczyszczenia wgranego pliku JSON
 - Preprocessing JSONa może zająć długo przy dużych plikach
+    - Poprawieniem tego byłoby przechowywanie całej struktury po preprocessingu w 
 - Podwójne przejście po drzewie, raz przy walidacji, dwa przy kalkulacji ścieżek i rozmiarów folderów.
+- Implementacja linków symbolicznych byłoby bardzo trudne w tej strukturze, ponieważ robimy jedynie jedno przejście przez drzewo, i obliczanie rozmiaru danego folderu może być trudne
+    - To można bez problemu ominąć, jeśli uznamy, że linki nie mają rozmiaru, lub mają rozmiar opisany w strukturze, podobnie do plików
+- Teoretycznie, jeżeli węzeł na pierwszym poziomie ma nazwę "tree", ścieżka odpowiedzialna za wyświetlanie widoku drzewa ma priorytet, uniemożliwiając dostęp do szczegółów danego węzła.
+    - Bardzo prostym rozwiązaniem byłoby przeniesienie szczegółów węzła na inną ścieżkę, np. `/details/*`
+- Wyszukiwanie może nie być stabilne, ponieważ nie ma żadnego sortowania
+
+## Co zostałoby zrobione przy większej ilości czasu
+
+- ranking wyszukiwań plików
+- wyszukiwanie fuzzy i odporne na literówki

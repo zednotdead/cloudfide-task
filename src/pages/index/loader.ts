@@ -1,6 +1,5 @@
 import { redirect, type LoaderFunction } from "react-router-dom"
-import { $filetree } from "../stores/filetree"
-import { store } from "../stores"
+import { $filetree, store } from "../../stores"
 
 export const loader: LoaderFunction = () => {
   const ft = store.get($filetree)
