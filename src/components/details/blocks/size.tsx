@@ -1,5 +1,5 @@
 import type { FC } from "react"
-import { formatBytes } from "../../../utils/formatBytes"
+import { formatBytes } from "@/utils/formatBytes"
 
 export const NodeDetailsSize: FC<{ bytes: number }> = ({ bytes }) => (
   <p className="my-1">

@@ -1,5 +1,5 @@
 import { createContext } from "react"
-import { type Inode } from "../../domain/model"
+import { type Inode } from "@/domain/model"
 
 interface FileTreeContextData {
   files?: Map<string, Inode>

@@ -1,7 +1,7 @@
 import type { FC } from "react"
 import { FileTreeDirectoryLeaf } from "./directory"
 import { FileTreeFileLeaf } from "./file"
-import type { DirectoryNode, Inode } from "../../domain/model"
+import type { DirectoryNode, Inode } from "@/domain/model"
 
 export const FileTreeLeaf: FC<{ node: Inode; parent?: DirectoryNode }> = ({
   node,

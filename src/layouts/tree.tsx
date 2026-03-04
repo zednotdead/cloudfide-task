@@ -1,9 +1,9 @@
 import { type FC } from "react"
 import { Link, Outlet, useRevalidator } from "react-router-dom"
 import { useSetAtom } from "jotai"
-import { $filetree, $query } from "../stores"
-import { SearchInput } from "../components/search/input"
-import { SearchResults } from "../components/search/results"
+import { $filetree, $query } from "@/stores"
+import { SearchInput } from "@/components/search/input"
+import { SearchResults } from "@/components/search/results"
 import { FolderTree, CircleX } from "lucide-react"
 
 const FileTreeLayout: FC = () => {

@@ -3,7 +3,7 @@ import {
   type FC,
   type PropsWithChildren,
 } from "react"
-import { $inodetree, $query, $searchResult } from "../../stores"
+import { $inodetree, $query, $searchResult } from "@/stores"
 import { FileTreeContext } from "."
 import { useAtom, useAtomValue } from "jotai"
 

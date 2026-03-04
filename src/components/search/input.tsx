@@ -1,6 +1,6 @@
 import { useAtom } from "jotai"
 import type { FC } from "react"
-import { $query } from "../../stores"
+import { $query } from "@/stores"
 
 export const SearchInput: FC = () => {
   const [query, updateQuery] = useAtom($query)

@@ -1,7 +1,7 @@
 import { redirect, type ActionFunction } from "react-router-dom"
 import z from "zod"
-import { $filetree, store } from "../../stores"
-import { NodeSchema } from "../../domain/schema"
+import { $filetree, store } from "@/stores"
+import { NodeSchema } from "@/domain/schema"
 
 export const action: ActionFunction = async ({ request }) => {
   const fd = await request.formData()
@@ -12,7 +12,7 @@ export const action: ActionFunction = async ({ request }) => {
   }
 
   const file = uploadedJson as File
-  if (file.type != "application/json") {
+  if (file.type !== "application/json") {
     return { error: "The file you uploaded was not JSON!" }
   }
 

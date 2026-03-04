@@ -1,8 +1,8 @@
 import { useContext } from "react"
 import { redirect, useParams } from "react-router-dom"
-import { FileTreeContext } from "../context/FileTreeContext"
-import { FileDetails } from "../components/details/file"
-import { DirectoryDetails } from "../components/details/directory"
+import { FileTreeContext } from "@/context/FileTreeContext"
+import { FileDetails } from "@/components/details/file"
+import { DirectoryDetails } from "@/components/details/directory"
 
 const NodeDetailsPage = () => {
   const params = useParams()

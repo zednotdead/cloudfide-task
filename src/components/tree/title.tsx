@@ -1,8 +1,8 @@
 import type { FC } from "react"
-import type { Inode } from "../../domain/model"
+import type { Inode } from "@/domain/model"
 import { File, Folder } from "lucide-react"
 import { Link } from "react-router-dom"
-import { formatBytes } from "../../utils/formatBytes"
+import { formatBytes } from "@/utils/formatBytes"
 
 export const FileTreeLeafTitle: FC<{ node: Inode }> = ({ node }) => {
   return (

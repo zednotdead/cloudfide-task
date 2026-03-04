@@ -1,6 +1,6 @@
 import { atomWithStorage } from "jotai/utils"
-import type { NodeSchemaType } from "../domain/schema"
-import { convertToInode } from "../domain/model"
+import type { NodeSchemaType } from "@/domain/schema"
+import { convertToInode } from "@/domain/model"
 import { atom } from "jotai"
 
 export const $filetree = atomWithStorage<NodeSchemaType | null>(

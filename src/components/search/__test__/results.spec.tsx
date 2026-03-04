@@ -4,9 +4,9 @@ import type { FC, PropsWithChildren } from "react"
 import { render } from "@testing-library/react"
 import { SearchResults } from "../results"
 import { MemoryRouter } from "react-router-dom"
-import { $filetree, $query } from "../../../stores"
-import filetree from "../../../__test__/stubs/payload.json"
-import type { NodeSchemaType } from "../../../domain/schema"
+import { $filetree, $query } from "@/stores"
+import filetree from "@/__test__/stubs/payload.json"
+import type { NodeSchemaType } from "@/domain/schema"
 
 describe("SearchResults", () => {
   let store: Store

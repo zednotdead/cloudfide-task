@@ -1,5 +1,5 @@
 import type { FC } from "react"
-import { $searchResult } from "../../stores"
+import { $searchResult } from "@/stores"
 import { useAtomValue } from "jotai"
 import { Link } from "react-router-dom"
 

@@ -2,7 +2,7 @@ import type { Store } from "jotai/vanilla/store"
 import type { FC, PropsWithChildren } from "react"
 import { createStore, Provider } from "jotai"
 import { render } from "@testing-library/react"
-import { $query } from "../../../stores"
+import { $query } from "@/stores"
 import { SearchInput } from "../input"
 import { userEvent } from "@testing-library/user-event"
 

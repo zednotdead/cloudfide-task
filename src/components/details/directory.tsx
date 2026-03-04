@@ -8,7 +8,7 @@ Widok szczegółów folderu
 */
 
 import type { FC } from "react"
-import type { DirectoryNode } from "../../domain/model"
+import type { DirectoryNode } from "@/domain/model"
 import { Folder } from "lucide-react"
 import { NodeDetailsChildren } from "./blocks/children"
 import { NodeDetailsTitle } from "./blocks/title"

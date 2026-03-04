@@ -1,6 +1,6 @@
 import type { FC } from "react"
-import type { Inode } from "../../../domain/model"
-import { FileTreeLeafTitle } from "../../tree/title"
+import type { Inode } from "@/domain/model"
+import { FileTreeLeafTitle } from "@/components/tree/title"
 
 export const NodeDetailsChildren: FC<{ childNodes: Inode[] }> = ({
   childNodes,
