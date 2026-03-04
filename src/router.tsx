@@ -3,16 +3,17 @@ import UploadJsonPage from "./pages/index"
 import FileTreeJsonPage from "./pages/tree"
 import NodeDetailsPage from "./pages/details"
 import { action as indexAction } from "./pages/index/action"
-import { loader as indexLoader } from "./pages/index/loader"
-import { loader as treeLoader } from "./pages/tree.loader"
 import FileTreeLayout from "./layouts/tree"
+import { redirectIfFiletreeEmpty } from "./utils/redirectIfFiletreeEmpty"
+import { redirectIfFiletreePopulated } from "./utils/redirectIfFiletreePopulated"
+import { store } from "./stores"
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <UploadJsonPage />,
     action: indexAction,
-    loader: indexLoader,
+    loader: () => redirectIfFiletreePopulated(store),
   },
   {
     element: <FileTreeLayout />,
@@ -20,11 +21,12 @@ const router = createBrowserRouter([
       {
         path: "/tree",
         element: <FileTreeJsonPage />,
-        loader: treeLoader,
+        loader: () => redirectIfFiletreeEmpty(store),
       },
       {
         path: "/*",
         element: <NodeDetailsPage />,
+        loader: () => redirectIfFiletreeEmpty(store),
       },
     ],
   },

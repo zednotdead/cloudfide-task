@@ -6,7 +6,7 @@ export const $query = atomWithStorage<string>("query", "", undefined, {
   getOnInit: true,
 })
 
-const LIMIT_SEARCH_RESULT = 3
+const LIMIT_SEARCH_RESULT = 10
 
 export const $searchResult = atom((get) => {
   const ft = get($inodetree)
