@@ -8,14 +8,17 @@ Widok szczegółów pliku
 
 import type { FC } from "react"
 import type { FileNode } from "../../domain/model"
-import { formatBytes } from "../../utils/formatBytes"
+import { File } from "lucide-react"
+import { NodeDetailsTitle } from "./blocks/title"
+import { NodeDetailsPath } from "./blocks/path"
+import { NodeDetailsSize } from "./blocks/size"
 
 export const FileDetails: FC<{ node: FileNode }> = ({ node }) => {
   return (
-    <div className="">
-      <h1>File: {node.name}</h1>
-      <p>Size: {formatBytes(node.size)}</p>
-      <p>Full path: {node.path}</p>
-    </div>
+    <>
+      <NodeDetailsTitle icon={<File />}>{node.name}</NodeDetailsTitle>
+      <NodeDetailsPath>{node.path}</NodeDetailsPath>
+      <NodeDetailsSize bytes={node.size} />
+    </>
   )
 }

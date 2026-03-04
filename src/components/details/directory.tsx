@@ -9,24 +9,21 @@ Widok szczegółów folderu
 
 import type { FC } from "react"
 import type { DirectoryNode } from "../../domain/model"
-import { formatBytes } from "../../utils/formatBytes"
-import { FileTreeLeafTitle } from "../tree/title"
+import { Folder } from "lucide-react"
+import { NodeDetailsChildren } from "./blocks/children"
+import { NodeDetailsTitle } from "./blocks/title"
+import { NodeDetailsPath } from "./blocks/path"
+import { NodeDetailsSize } from "./blocks/size"
+import { NodeDetailsContainer } from "./blocks/wrapper"
 
 export const DirectoryDetails: FC<{ node: DirectoryNode }> = ({ node }) => {
   return (
-    <div className="">
-      <h1>File: {node.name}</h1>
-      <p>Size: {formatBytes(node.size)}</p>
-      <p>Children: {node.children.length}</p>
-      <p>Full path: {node.path}</p>
+    <NodeDetailsContainer>
+      <NodeDetailsTitle icon={<Folder />}>{node.name}</NodeDetailsTitle>
+      <NodeDetailsPath>{node.path}</NodeDetailsPath>
+      <NodeDetailsSize bytes={node.size} />
 
-      <ul>
-        {node.children.map((child) => (
-          <li key={child.path}>
-            <FileTreeLeafTitle node={child} />
-          </li>
-        ))}
-      </ul>
-    </div>
+      <NodeDetailsChildren childNodes={node.children} />
+    </NodeDetailsContainer>
   )
 }
