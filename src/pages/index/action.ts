@@ -20,7 +20,7 @@ export const action: ActionFunction = async ({ request }) => {
   const parsedFile = z.safeParse(NodeSchema, JSON.parse(fileContent))
 
   if (!parsedFile.success) {
-    return { error: z.treeifyError(parsedFile.error) }
+    return { error: "Your file was not formatted correctly." }
   }
 
   const data = parsedFile.data

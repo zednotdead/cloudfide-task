@@ -55,3 +55,4 @@ the tree is stored in a `localStorage`-backed Jotai atom, then in a context, we 
 
 - ranking wyszukiwań plików
 - wyszukiwanie fuzzy i odporne na literówki
+- dokładniejsze wiadomości o błędach
