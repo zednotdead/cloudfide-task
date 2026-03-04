@@ -20,17 +20,9 @@ Dependencje w `package.json` są przypięte do danej wersji, wymagając manualn
 To zapewnia zwiększone bezpieczeństwo przy aktualizacjach bibliotek, upewniając się, że osoba odpowiedzialna za dany task nie zaktualizuje pliku lockfile, powodując nagłą zmianę w zachowaniu.
 Aktualizacja dependencji powinna być świadomą decyzją.
 
-### Stylowanie
-
-Tailwind
-
 ### Testing
 
 Ze względu na postęp w ekosystemie Vite, zdecydowałam się na Vitest, który komplementuje Vite. Vitest posiada także Vitest Browser Mode, pozwala na component testing w prawdziwej przeglądarce, zamiast w symulowanej, eliminując problemy z bibliotekami symulującymi zachowanie DOMu, jednak podczas eksploatacji, odkryłam, że nie jest wystarczająco stabilny. Wróciłam do React Testing Library.
-
-### React Router
-
-picked createBrowserRouter because loaders, actions and fetchers, didn't end up using them for reasons described [later](#state-management)
 
 ### Walidacja
 
