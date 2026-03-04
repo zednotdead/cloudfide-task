@@ -9,8 +9,8 @@ Widok szczegółów folderu
 
 import type { FC } from "react"
 import type { DirectoryNode } from "../../domain/model"
-import { Link } from "react-router-dom"
 import { formatBytes } from "../../utils/formatBytes"
+import { FileTreeLeafTitle } from "../tree/title"
 
 export const DirectoryDetails: FC<{ node: DirectoryNode }> = ({ node }) => {
   return (
@@ -23,7 +23,7 @@ export const DirectoryDetails: FC<{ node: DirectoryNode }> = ({ node }) => {
       <ul>
         {node.children.map((child) => (
           <li key={child.path}>
-            <Link to={child.path}>{child.name}</Link>
+            <FileTreeLeafTitle node={child} />
           </li>
         ))}
       </ul>

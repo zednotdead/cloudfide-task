@@ -4,7 +4,7 @@ import { useSetAtom } from "jotai"
 import { $filetree, $query } from "../stores"
 import { SearchInput } from "../components/search/input"
 import { SearchResults } from "../components/search/results"
-import { FolderTree, Trash } from "lucide-react"
+import { FolderTree, CircleX } from "lucide-react"
 
 const FileTreeLayout: FC = () => {
   const setQuery = useSetAtom($query)
@@ -36,7 +36,7 @@ const FileTreeLayout: FC = () => {
             onClick={clear}
             tabIndex={1}
           >
-	    <Trash />
+	    <CircleX />
           </button>
         </div>
         <div className="mt-4">
