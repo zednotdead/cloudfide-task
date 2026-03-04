@@ -1,9 +1,10 @@
 import { type FC } from "react"
-import { Outlet, useRevalidator } from "react-router-dom"
+import { Link, Outlet, useRevalidator } from "react-router-dom"
 import { useSetAtom } from "jotai"
 import { $filetree, $query } from "../stores"
 import { SearchInput } from "../components/search/input"
 import { SearchResults } from "../components/search/results"
+import { FolderTree, Trash } from "lucide-react"
 
 const FileTreeLayout: FC = () => {
   const setQuery = useSetAtom($query)
@@ -19,10 +20,23 @@ const FileTreeLayout: FC = () => {
   return (
     <>
       <div className="w-full mx-auto max-w-xl p-4 flex flex-col">
-        <div className="flex flex-row gap-2">
+        <div className="grid grid-cols-[auto_3fr_auto] gap-4">
+          <Link
+            className="grid size-full place-items-center"
+            to="/tree"
+            aria-label="Tree"
+	    title="Tree"
+          >
+            <FolderTree />
+          </Link>
           <SearchInput />
-          <button type="button" onClick={clear} tabIndex={1}>
-            Clear
+          <button
+            className="grid size-full place-items-center cursor-pointer"
+            type="button"
+            onClick={clear}
+            tabIndex={1}
+          >
+	    <Trash />
           </button>
         </div>
         <div className="mt-4">

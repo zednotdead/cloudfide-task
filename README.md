@@ -26,7 +26,7 @@ Tailwind
 
 ### Testing
 
-Ze względu na postęp w ekosystemie Vite, zdecydowałam się na Vitest, który komplementuje Vite, a także na skorzystaniu z Browser Mode. Vitest Browser Mode pozwala na component testing w prawdziwej przeglądarce, zamiast w symulowanej, eliminując problemy z bibliotekami symulującymi zachowanie DOMu.
+Ze względu na postęp w ekosystemie Vite, zdecydowałam się na Vitest, który komplementuje Vite. Vitest posiada także Vitest Browser Mode, pozwala na component testing w prawdziwej przeglądarce, zamiast w symulowanej, eliminując problemy z bibliotekami symulującymi zachowanie DOMu, jednak podczas eksploatacji, odkryłam, że nie jest wystarczająco stabilny. Wróciłam do React Testing Library.
 
 ### React Router
 

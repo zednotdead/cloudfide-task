@@ -1,7 +1,7 @@
 import { Provider, createStore } from "jotai"
 import type { Store } from "jotai/vanilla/store"
 import type { FC, PropsWithChildren } from "react"
-import { render } from "vitest-browser-react"
+import { render } from "@testing-library/react"
 import { SearchResults } from "../results"
 import { MemoryRouter } from "react-router-dom"
 import { $filetree, $query } from "../../../stores"
@@ -28,7 +28,7 @@ describe("SearchResults", () => {
   })
 
   it("does not render when filetree is empty", async () => {
-    const rendered = await renderComponent()
+    const rendered = renderComponent()
 
     expect(rendered.asFragment()).toMatchInlineSnapshot("<DocumentFragment />")
   })
@@ -39,7 +39,7 @@ describe("SearchResults", () => {
     })
 
     it("does not render when query is empty", async () => {
-      const rendered = await renderComponent()
+      const rendered = renderComponent()
 
       expect(rendered.asFragment()).toMatchInlineSnapshot(
         "<DocumentFragment />"
@@ -48,10 +48,10 @@ describe("SearchResults", () => {
 
     it("renders results when query is set", async () => {
       store.set($query, "root/package")
-      const rendered = await renderComponent()
+      const rendered = renderComponent()
 
-      await expect.element(rendered.getByText("/root/src")).not.toBeInTheDocument()
-      await expect.element(rendered.getByText("/root/package.json")).toBeInTheDocument()
+      expect(rendered.queryByText("/root/src")).toBeNull()
+      expect(rendered.getByText("/root/package.json")).toBeInTheDocument()
     })
   })
 })

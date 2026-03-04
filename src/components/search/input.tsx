@@ -7,8 +7,9 @@ export const SearchInput: FC = () => {
 
   return (
     <input
+      placeholder="/root/..."
       tabIndex={0}
-      className="border-black border-2 p-1 w-full"
+      className="border-black border-2 p-2 w-full"
       value={query}
       onChange={(v) => updateQuery(v.target.value)}
       role="search"

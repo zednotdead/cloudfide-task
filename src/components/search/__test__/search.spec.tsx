@@ -1,4 +1,4 @@
-import { render } from "vitest-browser-react"
+import { render, within } from "@testing-library/react"
 import { SearchInput } from "../input"
 import { SearchResults } from "../results"
 import { Provider, createStore } from "jotai"
@@ -8,6 +8,7 @@ import type { NodeSchemaType } from "../../../domain/schema"
 import type { FC, PropsWithChildren } from "react"
 import type { Store } from "jotai/vanilla/store"
 import { MemoryRouter } from "react-router-dom"
+import userEvent from "@testing-library/user-event"
 
 describe("Search", () => {
   let store: Store
@@ -36,37 +37,36 @@ describe("Search", () => {
   })
 
   it("renders", async () => {
-    const rendered = await renderComponent()
+    const rendered = renderComponent()
 
     const searchbar = rendered.getByRole("search")
-    const searchresults = rendered.getByRole("list")
-    await searchbar.fill("root/package")
+    await userEvent.type(searchbar, "root/package")
 
-    await expect
-      .element(searchresults.getByText("/root/package.json"))
-      .toBeInTheDocument()
+    const searchresults = rendered.getByRole("list")
+
+    expect(
+      within(searchresults).getByText("/root/package.json")
+    ).toBeInTheDocument()
   })
 
-  it("reacts to input in ", async () => {
-    const rendered = await renderComponent()
+  it("reacts to input in search bar", async () => {
+    const rendered = renderComponent()
 
     const searchbar = rendered.getByRole("search")
+    await userEvent.type(searchbar, "root/package")
+
     const searchresults = rendered.getByRole("list")
-    await searchbar.fill("root/package")
 
-    await expect
-      .element(searchresults.getByText("/root/package.json"))
-      .toBeInTheDocument()
+    expect(
+      within(searchresults).getByText("/root/package.json")
+    ).toBeInTheDocument()
 
-    await searchbar.clear()
-    await searchbar.fill("root/src/comp")
+    await userEvent.clear(searchbar)
+    await userEvent.type(searchbar, "root/src/comp")
 
-    await expect
-      .element(searchresults.getByText("/root/package.json"))
-      .not.toBeInTheDocument()
-
-    await expect
-      .element(searchresults.getByText("/root/src/components/Button.tsx"))
-      .toBeInTheDocument()
+    expect(rendered.queryByText("/root/package.json")).toBeNull()
+    expect(
+      rendered.getByText("/root/src/components/Button.tsx")
+    ).toBeInTheDocument()
   })
 })

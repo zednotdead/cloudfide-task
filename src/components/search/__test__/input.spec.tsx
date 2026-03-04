@@ -1,9 +1,10 @@
 import type { Store } from "jotai/vanilla/store"
 import type { FC, PropsWithChildren } from "react"
 import { createStore, Provider } from "jotai"
-import { render } from "vitest-browser-react"
+import { render } from "@testing-library/react"
 import { $query } from "../../../stores"
 import { SearchInput } from "../input"
+import { userEvent } from "@testing-library/user-event"
 
 describe("SearchInput", () => {
   let store: Store
@@ -12,8 +13,7 @@ describe("SearchInput", () => {
     <Provider store={store}>{children}</Provider>
   )
 
-  const renderComponent = () =>
-    render(<SearchInput />, { wrapper })
+  const renderComponent = () => render(<SearchInput />, { wrapper })
 
   beforeEach(() => {
     store = createStore()
@@ -21,34 +21,36 @@ describe("SearchInput", () => {
   })
 
   it("renders component", async () => {
-    const rendered = await renderComponent()
+    const rendered = renderComponent()
 
     const searchInput = rendered.getByRole("search")
-    await expect.element(searchInput).toBeInTheDocument()
+    expect(searchInput).toBeInTheDocument()
   })
 
   it("renders component with stored query", async () => {
     const STORED_QUERY = "zażółć gęślą jaźń"
     store.set($query, STORED_QUERY)
-    const rendered = await renderComponent()
+    const rendered = renderComponent()
 
     const searchInput = rendered.getByRole("search")
-    await expect.element(searchInput).toBeInTheDocument()
-    await expect.element(searchInput).toHaveValue(STORED_QUERY)
+    expect(searchInput).toBeInTheDocument()
+    expect(searchInput).toHaveValue(STORED_QUERY)
   })
 
   it("changes value of atom on user input", async () => {
     const STORED_QUERY = "zażółć gęślą jaźń"
     const INPUTTED_QUERY = "chrząszcz brzmi w trzcinie"
     store.set($query, STORED_QUERY)
-    const rendered = await renderComponent()
+    const rendered = renderComponent()
 
     const searchInput = rendered.getByRole("search")
-    await expect.element(searchInput).toBeInTheDocument()
-    await expect.element(searchInput).toHaveValue(STORED_QUERY)
+    expect(searchInput).toBeInTheDocument()
+    expect(searchInput).toHaveValue(STORED_QUERY)
 
-    await searchInput.fill(INPUTTED_QUERY)
-    await expect.element(searchInput).toHaveValue(INPUTTED_QUERY)
+    await userEvent.clear(searchInput)
+    await userEvent.type(searchInput, INPUTTED_QUERY)
+
+    expect(searchInput).toHaveValue(INPUTTED_QUERY)
     expect(store.get($query)).toStrictEqual(INPUTTED_QUERY)
   })
 })
