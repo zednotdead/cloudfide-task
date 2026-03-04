@@ -11,6 +11,7 @@ export const SearchInput: FC = () => {
       className="border-black border-2 p-1 w-full"
       value={query}
       onChange={(v) => updateQuery(v.target.value)}
+      role="search"
     />
   )
 }

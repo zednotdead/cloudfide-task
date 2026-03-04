@@ -6,7 +6,7 @@ import { Link } from "react-router-dom"
 export const SearchResults: FC = () => {
   const searchResult = useAtomValue($searchResult)
 
-  return (
+  return searchResult.length > 0 && (
     <ul>
       {searchResult.map((result) => (
         <li key={result.path}>
