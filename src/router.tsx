@@ -5,7 +5,7 @@ import NodeDetailsPage from "./pages/details"
 import { action as indexAction } from "./pages/index/action"
 import { loader as indexLoader } from "./pages/index/loader"
 import { loader as treeLoader } from "./pages/tree.loader"
-import TreeLayout from "./layouts/tree"
+import FileTreeLayout from "./layouts/tree"
 
 const router = createBrowserRouter([
   {
@@ -15,7 +15,7 @@ const router = createBrowserRouter([
     loader: indexLoader,
   },
   {
-    element: <TreeLayout />,
+    element: <FileTreeLayout />,
     children: [
       {
         path: "/tree",

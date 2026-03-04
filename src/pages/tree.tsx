@@ -1,11 +1,12 @@
-import { useContext, type FC } from "react"
+import { type FC } from "react"
 import { FileTreeLeaf } from "../components/tree/leaf"
-import { FileTreeContext } from "../context/FileTreeContext"
+import { useAtomValue } from "jotai"
+import { $inodetree } from "../stores"
 
 const FileTreeJsonPage: FC = () => {
-  const { root } = useContext(FileTreeContext)
+  const ft = useAtomValue($inodetree)
 
-  return root && <FileTreeLeaf node={root} />
+  return ft?.root && <FileTreeLeaf node={ft.root} />
 }
 
 export default FileTreeJsonPage

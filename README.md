@@ -49,6 +49,7 @@ the tree is stored in a `localStorage`-backed Jotai atom, then in a context, we 
 - Teoretycznie, jeżeli węzeł na pierwszym poziomie ma nazwę "tree", ścieżka odpowiedzialna za wyświetlanie widoku drzewa ma priorytet, uniemożliwiając dostęp do szczegółów danego węzła.
     - Bardzo prostym rozwiązaniem byłoby przeniesienie szczegółów węzła na inną ścieżkę, np. `/details/*`
 - Wyszukiwanie może nie być stabilne, ponieważ nie ma żadnego sortowania
+- Wyszukiwanie nie jest tak szybkie jak powinno, głównie przez iterację przez wszystkie klucze
 
 ## Co zostałoby zrobione przy większej ilości czasu
 

@@ -2,33 +2,9 @@ import { atomWithStorage } from "jotai/utils"
 import { atom } from "jotai"
 import { $inodetree } from "./filetree"
 
-export const $query = atomWithStorage<string>(
-  "query",
-  "",
-  {
-    getItem(key, initialValue) {
-      const url = new URL(window.location.href)
-
-      return url.searchParams.get(key) || initialValue
-    },
-    setItem(key, newValue) {
-      const url = new URL(window.location.href)
-
-      if (newValue) url.searchParams.set(key, newValue)
-      else url.searchParams.delete(key)
-
-      window.history.pushState(null, "", url.toString())
-    },
-    removeItem(key) {
-      const url = new URL(window.location.href)
-
-      url.searchParams.delete(key)
-
-      window.history.pushState(null, "", url.toString())
-    },
-  },
-  { getOnInit: true }
-)
+export const $query = atomWithStorage<string>("query", "", undefined, {
+  getOnInit: true,
+})
 
 const LIMIT_SEARCH_RESULT = 3
 

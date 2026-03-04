@@ -1,23 +1,16 @@
-import { useContext, type FC } from "react"
+import { type FC } from "react"
 import { Outlet } from "react-router-dom"
-import { FileTreeContext } from "../context/FileTreeContext"
+import { Search } from "../components/search"
 
-const TreeLayout: FC = () => {
-  const { query, updateQuery, searchResult } = useContext(FileTreeContext)
-
+const FileTreeLayout: FC = () => {
   return (
     <>
-      <div>
-        <input
-          value={query}
-          onChange={(v) => updateQuery(v.currentTarget.value)}
-        />
-
-        <pre>{JSON.stringify(searchResult, null, 2)}</pre>
+      <Search />
+      <div className="mx-auto max-w-3xl border-2 border-black p-4">
+        <Outlet />
       </div>
-      <Outlet />
     </>
   )
 }
 
-export default TreeLayout
+export default FileTreeLayout
