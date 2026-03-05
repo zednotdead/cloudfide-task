@@ -6,6 +6,26 @@
 npm install && npm run dev
 ```
 
+## Testowanie
+
+Wszystko: 
+
+```bash
+npm run test
+```
+
+Tylko testy jednostkowe: 
+
+```bash
+npm run test:unit
+```
+
+Tylko testy end-to-end: 
+
+```bash
+npm run test:e2e
+```
+
 ## Opis podjętych decyzji architektonicznych
 
 ### Kompilator
@@ -52,3 +72,5 @@ the tree is stored in a `localStorage`-backed Jotai atom, then in a context, we 
 - dokładniejsze wiadomości o błędach
 - strona do wgrywania pliku JSON nie posiada poprawnej nawigacji po klikaniu tab
 - wklejanie JSON do `<textarea>`
+- testy odpowiedzialne za wklejanie - utknąłem tam przez bardzo długi czas, i nie udało mi się tego zaimplementować.
+- losowe generowanie pliku `payload.json` przy użyciu np. FakerJS

@@ -29,6 +29,7 @@ const UploadJsonPage: FC = () => {
 
   return (
     <div
+      id="pastebox"
       onPaste={pasteHandler}
       className="w-full h-svh grid grid-cols-1 grid-rows-1 place-items-center"
     >

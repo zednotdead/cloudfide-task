@@ -8,8 +8,11 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:unit": "vitest",
-    "test:unit:coverage": "vitest --coverage"
+    "test": "run-s test:unit test:e2e",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest dev",
+    "test:unit:coverage": "vitest --coverage",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",
@@ -19,7 +22,6 @@
     "react-dom": "19.2.0",
     "react-router-dom": "6.30.3",
     "tailwindcss": "^4.2.1",
-    "use-debounce": "^10.1.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
@@ -44,12 +46,12 @@
     "eslint-plugin-react-refresh": "0.4.24",
     "globals": "16.5.0",
     "jsdom": "^28.1.0",
+    "npm-run-all": "^4.1.5",
     "playwright": "1.57.0",
     "prettier": "3.8.1",
     "typescript": "5.9.3",
     "typescript-eslint": "8.48.0",
     "vite": "7.3.1",
-    "vitest": "^4.0.18",
-    "vitest-browser-react": "^2.0.5"
+    "vitest": "^4.0.18"
   }
 }

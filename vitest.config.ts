@@ -14,5 +14,6 @@ export default defineConfig({
     environment: "happy-dom",
     includeTaskLocation: true,
     setupFiles: ["./src/__test__/setup.ts"],
+    include: ["./src/**/*.{test,spec}.?(c|m)[jt]s?(x)"],
   },
 })

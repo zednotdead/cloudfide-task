@@ -35,6 +35,8 @@ const FileTreeLayout: FC = () => {
             type="button"
             onClick={clear}
             tabIndex={1}
+            aria-label="Clear"
+	    title="Clear"
           >
 	    <CircleX />
           </button>
