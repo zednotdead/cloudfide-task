@@ -5,14 +5,14 @@ import { FileTreeLeafTitle } from "@/components/tree/title"
 export const NodeDetailsChildren: FC<{ childNodes: Inode[] }> = ({
   childNodes,
 }) => (
-  <>
+  <div data-testid="node-details-children">
     <h2 className="font-bold text-lg">Children ({childNodes.length}):</h2>
     <ul className="flex flex-col gap-2 mt-2">
       {childNodes.map((child) => (
-        <li key={child.path}>
+        <li aria-label={child.name} key={child.path}>
           <FileTreeLeafTitle node={child} />
         </li>
       ))}
     </ul>
-  </>
+  </div>
 )

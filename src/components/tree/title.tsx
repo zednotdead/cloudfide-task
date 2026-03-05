@@ -7,11 +7,12 @@ import { formatBytes } from "@/utils/formatBytes"
 export const FileTreeLeafTitle: FC<{ node: Inode }> = ({ node }) => {
   return (
     <Link
+      aria-label={node.name}
       to={node.path}
       className="grid grid-cols-[auto_1fr_auto] w-full gap-2 px-2 hover:bg-amber-500/20"
     >
       {node.type === "folder" ? <Folder /> : <File />}
-      <span className="font-bold">{node.name}</span>
+      <span className="font-bold">{node.name}</span>{" "}
       <span className="text-right">{formatBytes(node.size)}</span>
     </Link>
   )
