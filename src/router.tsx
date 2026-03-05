@@ -11,8 +11,9 @@ import { store } from "./stores"
 const router = createBrowserRouter([
   {
     path: "/",
+    index: true,
     element: <UploadJsonPage />,
-    action: indexAction,
+    action: indexAction(store),
     loader: () => redirectIfFiletreePopulated(store),
   },
   {
