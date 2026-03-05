@@ -42,15 +42,19 @@ Aktualizacja dependencji powinna być świadomą decyzją.
 
 ### Testing
 
-Ze względu na postęp w ekosystemie Vite, zdecydowałam się na Vitest, który komplementuje Vite. Vitest posiada także Vitest Browser Mode, pozwala na component testing w prawdziwej przeglądarce, zamiast w symulowanej, eliminując problemy z bibliotekami symulującymi zachowanie DOMu, jednak podczas eksploatacji, odkryłam, że nie jest wystarczająco stabilny. Wróciłam do React Testing Library.
+Ze względu na postęp w ekosystemie Vite, zdecydowałam się na Vitest, który komplementuje Vite. Vitest posiada także Vitest Browser Mode, pozwala na component testing w prawdziwej przeglądarce, zamiast w symulowanej, eliminując problemy z bibliotekami symulującymi zachowanie DOMu, jednak podczas eksploatacji, odkryłam, że nie jest wystarczająco stabilny. Wróciłam do React Testing Library, a do testów end-to-end wykorzystałam Playwright.
 
 ### Walidacja
 
-validation important, used zod because industry standard and easy to use, simple parsing
+Ponieważ wchodzimy w interakcję z danymi dostarczonymi przez użytkownika, musimy na wejściu sprawdzić, czy dane są poprawne i nie zawierają nieodpowiednich danych. Do tego dołączyłam bibliotekę Zod, której używamy do parsowania wysłanych danych.
 
 ### Zarządzanie stanem
 
-the tree is stored in a `localStorage`-backed Jotai atom, then in a context, we parse it, generate a Map of every inode with its full path and store it in a memo, as well as the root inode for tree rendering
+Cały stan jest zarządzany przez atom z biblioteki Jotai, która zapewnia prosty sposób na przechowywanie stanu. Najważniejszy atom to ten, który przechowuje wysłane dane. Te dane są też zapisywane w `localStorage`.
+
+Następnie mamy atom, który polega na poprzednim, i parsuje drzewo przy każdej jego zmianie i zapisuje je w pamięci, oraz mapę złożoną z wszystkich węzłów z ich pełną ścieżką jako klucze.
+
+Kolejne dwa atomy są odpowiedzialne za wyszukiwarkę: jeden przechowuje zapytanie użytkownika w `localStorage`, i drugi jest odpowiedzialny za filtrowanie węzłów. Dzięki temu, że przechowujemy zapytanie w `localStorage`, wyniki wyszukiwań są odporne na odświeżanie.
 
 ## Znane ograniczenia
 
@@ -67,10 +71,12 @@ the tree is stored in a `localStorage`-backed Jotai atom, then in a context, we 
 
 ## Co zostałoby zrobione przy większej ilości czasu
 
+- refactoring, więcej podzielonych komponentów
+- przeniesienie przechowywania zapytania do query parameter w adresie
 - ranking wyszukiwań plików
 - wyszukiwanie fuzzy i odporne na literówki
 - dokładniejsze wiadomości o błędach
 - strona do wgrywania pliku JSON nie posiada poprawnej nawigacji po klikaniu tab
 - wklejanie JSON do `<textarea>`
-- testy odpowiedzialne za wklejanie - utknąłem tam przez bardzo długi czas, i nie udało mi się tego zaimplementować.
+- testy odpowiedzialne za wklejanie - utknęłam tam przez bardzo długi czas, i nie udało mi się tego zaimplementować.
 - losowe generowanie pliku `payload.json` przy użyciu np. FakerJS
