@@ -14,12 +14,12 @@ import { NodeDetailsPath } from "./blocks/path"
 import { NodeDetailsSize } from "./blocks/size"
 import { NodeDetailsContainer } from "./blocks/wrapper"
 
-export const FileDetails: FC<{ node: FileNode }> = ({ node }) => {
-  return (
-    <NodeDetailsContainer>
-      <NodeDetailsName icon={<File />}>{node.name}</NodeDetailsName>
-      <NodeDetailsPath>{node.path}</NodeDetailsPath>
-      <NodeDetailsSize bytes={node.size} />
-    </NodeDetailsContainer>
-  )
-}
+export const FileDetails: FC<{ node: FileNode }> = ({ node }) => (
+  <NodeDetailsContainer
+    title={<NodeDetailsName icon={<File />}>{node.name}</NodeDetailsName>}
+    node={node}
+  >
+    <NodeDetailsPath>{node.path}</NodeDetailsPath>
+    <NodeDetailsSize bytes={node.size} />
+  </NodeDetailsContainer>
+)

@@ -15,11 +15,14 @@ const NodeDetailsPage = () => {
     return null
   }
 
-  return data.type === "file" ? (
-    <FileDetails node={data} />
-  ) : (
-    <DirectoryDetails node={data} />
-  )
+  const details =
+    data.type === "file" ? (
+      <FileDetails node={data} />
+    ) : (
+      <DirectoryDetails node={data} />
+    )
+
+  return details
 }
 
 export default NodeDetailsPage

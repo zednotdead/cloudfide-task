@@ -10,7 +10,7 @@ export const NodeDetailsChildren: FC<{ childNodes: Inode[] }> = ({
     <ul className="flex flex-col gap-2 mt-2">
       {childNodes.map((child) => (
         <li aria-label={child.name} key={child.path}>
-          <FileTreeLeafTitle node={child} />
+          <FileTreeLeafTitle node={child}>{child.name}</FileTreeLeafTitle>
         </li>
       ))}
     </ul>

@@ -15,13 +15,13 @@ import { NodeDetailsName } from "./blocks/title"
 import { NodeDetailsSize } from "./blocks/size"
 import { NodeDetailsContainer } from "./blocks/wrapper"
 
-export const DirectoryDetails: FC<{ node: DirectoryNode }> = ({ node }) => {
-  return (
-    <NodeDetailsContainer>
-      <NodeDetailsName icon={<Folder />}>{node.path}</NodeDetailsName>
-      <NodeDetailsSize bytes={node.size} />
+export const DirectoryDetails: FC<{ node: DirectoryNode }> = ({ node }) => (
+  <NodeDetailsContainer
+    title={<NodeDetailsName icon={<Folder />}>{node.path}</NodeDetailsName>}
+    node={node}
+  >
+    <NodeDetailsSize bytes={node.size} />
 
-      <NodeDetailsChildren childNodes={node.children} />
-    </NodeDetailsContainer>
-  )
-}
+    <NodeDetailsChildren childNodes={node.children} />
+  </NodeDetailsContainer>
+)

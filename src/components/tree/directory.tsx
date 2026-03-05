@@ -8,7 +8,9 @@ export const FileTreeDirectoryLeaf: FC<{ node: Inode }> = ({ node }) => {
 
   return (
     <>
-      <FileTreeLeafTitle node={{ ...node, type: "folder" }} />
+      <FileTreeLeafTitle node={{ ...node, type: "folder" }}>
+        {node.name}
+      </FileTreeLeafTitle>
       <ul className="ml-2 pl-2 border-l-2 border-black">
         {node.children.map((child) => (
           <li key={node.name + child.name}>

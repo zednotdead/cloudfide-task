@@ -56,6 +56,12 @@ Następnie mamy atom, który polega na poprzednim, i parsuje drzewo przy każdej
 
 Kolejne dwa atomy są odpowiedzialne za wyszukiwarkę: jeden przechowuje zapytanie użytkownika w `localStorage`, i drugi jest odpowiedzialny za filtrowanie węzłów. Dzięki temu, że przechowujemy zapytanie w `localStorage`, wyniki wyszukiwań są odporne na odświeżanie.
 
+### Formatowanie rozmiaru
+
+Jeżeli rozmiar pliku to więcej niż połowa jednostki wyższej, zostanie zformatowana jako ułamek tej jednostki, tzn. 512 KB zostanie zformatowane jako 0.5 MB, natomiast 511 KB zostanie zformatowane jako 511 KB.
+
+Rozmiary powyżej jednostki MB są renderowane jako MB (tzn. 1024 MB zamiast 1 GB), ale można bardzo łatwo dodać nowe jednostki do funkcji formatującej. Wystarczy dodać je do tablicy `UNITS` w `src/utils/formatBytes.ts`, i formatowanie będzie działać tak jak powinno.
+
 ## Znane ograniczenia
 
 - Obecna architektura nie zezwala na edycję danych bez uprzedniego wyczyszczenia wgranego pliku JSON
@@ -80,3 +86,4 @@ Kolejne dwa atomy są odpowiedzialne za wyszukiwarkę: jeden przechowuje zapytan
 - wklejanie JSON do `<textarea>`
 - testy odpowiedzialne za wklejanie - utknęłam tam przez bardzo długi czas, i nie udało mi się tego zaimplementować.
 - losowe generowanie pliku `payload.json` przy użyciu np. FakerJS
+- w pełnych ścieżkach, klikanie na segmentach ścieżki powinno nawigować do odpowiednich węzłów

@@ -34,3 +34,22 @@ test("can navigate to children", async ({ uploadPage, page }) => {
 
   await expect(page).toHaveURL("/root/src")
 })
+
+test("can navigate to parent", async ({ uploadPage, page }) => {
+  await uploadPage.goto()
+  await uploadPage.upload()
+  await uploadPage.submit()
+
+  await expect(page).toHaveURL("/tree")
+
+  await page.goto("/root/src/components")
+
+  await page.getByLabel("Navigate to parent").click()
+  await page.goto("/root/src")
+
+  await page.getByLabel("Navigate to parent").click()
+  await page.goto("/root")
+
+  await page.getByLabel("Navigate to parent").click()
+  await page.goto("/tree")
+})
