@@ -1,14 +1,14 @@
-import { useContext } from "react"
 import { redirect, useParams } from "react-router-dom"
-import { FileTreeContext } from "@/context/FileTreeContext"
 import { FileDetails } from "@/components/details/file"
 import { DirectoryDetails } from "@/components/details/directory"
+import { useAtomValue } from "jotai"
+import { $inodetree } from "@/stores"
 
 const NodeDetailsPage = () => {
   const params = useParams()
-  const { files } = useContext(FileTreeContext)
+  const ft = useAtomValue($inodetree)
   const { "*": path } = params
-  const data = path ? files?.get("/" + path) : undefined
+  const data = path ? ft?.inodes.get("/" + path) : undefined
 
   if (!data) {
     redirect("/tree")
